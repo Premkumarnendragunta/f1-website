@@ -1,0 +1,855 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --f1-red: #E8002D;
+  --f1-red-dark: #B5001F;
+  --f1-red-glow: rgba(232, 0, 45, 0.4);
+  --bg-black: #080808;
+  --bg-dark: #0f0f0f;
+  --bg-card: #141414;
+  --bg-card-hover: #1a1a1a;
+  --bg-glass: rgba(20, 20, 20, 0.8);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(232, 0, 45, 0.3);
+  --text-primary: #FFFFFF;
+  --text-secondary: #A0A0A0;
+  --text-muted: #555555;
+  --gold: #FFD700;
+  --silver: #C0C0C0;
+  --bronze: #CD7F32;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="light"] {
+  --bg-black: #f4f4f4;
+  --bg-dark: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f0f0f0;
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --border: rgba(0, 0, 0, 0.1);
+  --border-accent: rgba(232, 0, 45, 0.4);
+  --text-primary: #111111;
+  --text-secondary: #444444;
+  --text-muted: #888888;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-black);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--f1-red);
+  border-radius: 3px;
+}
+
+/* TYPOGRAPHY */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+/* LAYOUT */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.page {
+  padding-top: 72px;
+  min-height: 100vh;
+}
+
+/* BUTTONS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition);
+  letter-spacing: 0.02em;
+}
+
+.btn-primary {
+  background: var(--f1-red);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--f1-red-dark);
+  box-shadow: 0 0 20px var(--f1-red-glow);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: white;
+  border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--f1-red);
+  color: var(--f1-red);
+}
+
+/* CARDS */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* GRID */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+/* BADGE */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge-red {
+  background: rgba(232, 0, 45, 0.15);
+  color: var(--f1-red);
+  border: 1px solid var(--border-accent);
+}
+
+.badge-green {
+  background: rgba(0, 200, 100, 0.12);
+  color: #00c864;
+  border: 1px solid rgba(0, 200, 100, 0.3);
+}
+
+.badge-gray {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+/* FLAG EMOJI */
+.flag {
+  font-size: 18px;
+}
+
+/* SECTION */
+.section {
+  padding: 60px 0;
+}
+
+.section-title {
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 16px;
+  margin-bottom: 40px;
+}
+
+.section-title span {
+  color: var(--f1-red);
+}
+
+/* STAT BOX */
+.stat-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.stat-box .stat-value {
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--f1-red);
+  line-height: 1;
+}
+
+.stat-box .stat-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* TABLE */
+.f1-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.f1-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid var(--border);
+}
+
+.f1-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.f1-table tbody tr {
+  transition: background var(--transition);
+}
+
+.f1-table tbody tr:hover {
+  background: var(--bg-card-hover);
+}
+
+/* POSITION BADGES */
+.pos-1 {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.pos-2 {
+  color: var(--silver);
+  font-weight: 700;
+}
+
+.pos-3 {
+  color: var(--bronze);
+  font-weight: 700;
+}
+
+/* LOADING SPINNER */
+.spinner-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--border);
+  border-top-color: var(--f1-red);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* SPEED LINES (hero decoration) */
+.speed-line {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--f1-red), transparent);
+  opacity: 0.15;
+  animation: speedLine 3s linear infinite;
+}
+
+@keyframes speedLine {
+  from {
+    transform: translateX(-100vw);
+  }
+
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, rgba(232, 0, 45, 0.12) 0%, transparent 60%),
+    var(--bg-black);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--border-accent);
+  background: rgba(232, 0, 45, 0.08);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--f1-red);
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.hero-title {
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 900;
+  line-height: 0.95;
+  margin-bottom: 24px;
+  letter-spacing: -0.04em;
+}
+
+.hero-title .red {
+  color: var(--f1-red);
+  display: block;
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  color: var(--text-secondary);
+  max-width: 560px;
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.hero-stat {
+  text-align: left;
+}
+
+.hero-stat-val {
+  font-size: 36px;
+  font-weight: 900;
+  color: white;
+  line-height: 1;
+}
+
+.hero-stat-lbl {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* RED VERTICAL BAR ACCENT */
+.red-bar {
+  display: inline-block;
+  width: 4px;
+  height: 100%;
+  background: var(--f1-red);
+  border-radius: 2px;
+  margin-right: 14px;
+  flex-shrink: 0;
+}
+
+/* PAGE HEADER */
+.page-header {
+  padding: 60px 0 40px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 40px;
+  background: linear-gradient(to bottom, rgba(232, 0, 45, 0.04), transparent);
+}
+
+.page-header h1 {
+  font-size: clamp(32px, 6vw, 60px);
+}
+
+/* SEARCH BAR */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 24px;
+  max-width: 400px;
+}
+
+.search-bar input {
+  background: none;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 14px;
+  width: 100%;
+}
+
+.search-bar input::placeholder {
+  color: var(--text-muted);
+}
+
+/* LIVE INDICATOR */
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #00e87e;
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    gap: 24px;
+  }
+
+  .f1-table {
+    font-size: 13px;
+  }
+
+  .f1-table th,
+  .f1-table td {
+    padding: 10px 12px;
+  }
+}
+
+/* CHAMPIONSHIP TIMELINE */
+.timeline {
+  position: relative;
+  padding-left: 24px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 20px;
+  padding-left: 24px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  transition: var(--transition);
+}
+
+.timeline-item:hover::before {
+  border-color: var(--f1-red);
+  background: var(--f1-red);
+}
+
+/* GLOW EFFECT */
+.glow {
+  box-shadow: 0 0 30px var(--f1-red-glow);
+}
+
+.glow-text {
+  text-shadow: 0 0 30px var(--f1-red-glow);
+}
+
+/* NATION CODE TABLE */
+.nat-flag {
+  font-size: 20px;
+}
+
+/* ─── DRIVER CARD PORTRAITS ─── */
+.driver-card {
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+  will-change: transform;
+}
+
+.driver-card:hover {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7) !important;
+}
+
+.driver-card .driver-portrait:hover,
+.driver-card:hover .driver-portrait {
+  transform: scale(1.05) !important;
+}
+
+/* Card tilt smooth return */
+.card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* ─── STAT BAR ANIMATION BASE ─── */
+.stat-bar-fill {
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── HERO TYPEWRITER CURSor ─── */
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 3px;
+  background: var(--f1-red);
+  animation: blink 0.8s ease-in-out infinite;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* ─── SCROLL FADE-IN ─── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+/* ─── INTERACTIVE HOVER GLOW on champions ─── */
+.card:hover .champion-badge {
+  box-shadow: 0 0 12px rgba(232, 0, 45, 0.5);
+}
+
+/* ─── IMAGE LOADING SKELETON ─── */
+@keyframes shimmer {
+  from {
+    background-position: -400px 0;
+  }
+
+  to {
+    background-position: 400px 0;
+  }
+}
+
+.img-skeleton {
+  background: linear-gradient(90deg, #1a1a1a 25%, #242424 50%, #1a1a1a 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* ─── SEARCH CLEAR BUTTON ─── */
+.search-bar button {
+  line-height: 1;
+  padding: 0 4px;
+}
+
+.search-bar:focus-within {
+  border-color: var(--border-accent);
+}
+
+/* ─── COMPARE BUTTON ─── */
+.compare-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--f1-red);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 20px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(232, 0, 45, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.compare-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(232, 0, 45, 0.6);
+}
+
+/* ─── MODAL overlay ─── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.modal-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 860px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.modal-close:hover {
+  background: var(--bg-card-hover);
+  color: white;
+}
+
+/* ─── RESPONSIVE UPDATES ─── */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    gap: 24px;
+  }
+
+  .f1-table {
+    font-size: 13px;
+  }
+
+  .f1-table th,
+  .f1-table td {
+    padding: 10px 12px;
+  }
+
+  .modal-box {
+    padding: 20px;
+  }
+
+  .compare-btn {
+    bottom: 16px;
+    right: 16px;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   FERRARI F1 CAR ANIMATION
+═══════════════════════════════════════════ */
+
+/* Car drives from left off-screen to right off-screen */
+@keyframes carDrive {
+  0% {
+    transform: translateX(-600px);
+  }
+
+  100% {
+    transform: translateX(calc(100vw + 60px));
+  }
+}
+
+/* Wheel spokes spinning */
+@keyframes wheelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.wheel-spin {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: wheelSpin 0.28s linear infinite;
+}
+
+/* Scrolling dashed centre-line on track */
+@keyframes dashScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Exhaust heat glow pulse */
+@keyframes exhaustPulse {
+  0% {
+    opacity: 0.4;
+    transform: scaleX(1) scaleY(1);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scaleX(1.4) scaleY(1.3);
+  }
+
+  100% {
+    opacity: 0.4;
+    transform: scaleX(1) scaleY(1);
+  }
+}
+
+.exhaust-pulse {
+  animation: exhaustPulse 0.35s ease-in-out infinite alternate;
+}
+
+/* Speed line shimmer */
+@keyframes speedLinePulse {
+  0% {
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
